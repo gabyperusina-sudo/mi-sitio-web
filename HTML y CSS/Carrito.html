@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Light | Carrito</title>
+  <link rel="stylesheet" href="Carrito.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="IMAGENES/GoldenLight.jpeg" alt="Logo Golden Light" class="logo-img">
+      <div class="logo">Golden Light</div>
+    </div>
+
+    <nav>
+      <a href="inicio.html">Inicio</a>
+      <a href="categoria.html">Categorías</a>
+      <a href="Contacto.html">Contactanos</a>
+      <a href="SobreNosotros.html">Sobre Nosotros</a>
+      <a href="carrito.html" class="activo">Carrito</a>
+    </nav>
+  </header>
+
+  <section class="carrito">
+    <h2>Tu Carrito de Compras</h2>
+    <div class="contenedor-carrito"></div>
+
+    <div class="total">
+  <h3>Total: Q<span id="total">0.00</span></h3>
+  <button id="vaciar">Vaciar carrito</button>
+  <a href="ModoPago.html" class="pago-btn">Proceder al pago</a>
+</div>
+
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const contenedor = document.querySelector('.contenedor-carrito');
+      const total = document.getElementById('total');
+      const vaciarBtn = document.getElementById('vaciar');
+
+      let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+      function mostrarCarrito() {
+        contenedor.innerHTML = "";
+
+        if (carrito.length === 0) {
+          contenedor.innerHTML = '<p class="vacio">Tu carrito está vacío 🛍</p>';
+          total.textContent = '0.00';
+          return;
+        }
+
+        carrito.forEach((producto, index) => {
+          const item = document.createElement("div");
+          item.classList.add("producto-carrito");
+
+          item.innerHTML = `
+            <img src="${producto.imagen}" alt="${producto.nombre}">
+            <div class="info">
+              <h4>${producto.nombre}</h4>
+              <p>Q${producto.precio.toFixed(2)}</p>
+            </div>
+            <button class="eliminar" data-index="${index}">🗑</button>
+          `;
+          contenedor.appendChild(item);
+        });
+
+        const totalCompra = carrito.reduce((sum, p) => sum + p.precio, 0);
+        total.textContent = totalCompra.toFixed(2);
+      }
+
+      contenedor.addEventListener("click", (e) => {
+        if (e.target.classList.contains("eliminar")) {
+          const index = e.target.dataset.index;
+          carrito.splice(index, 1);
+          localStorage.setItem("carrito", JSON.stringify(carrito));
+          mostrarCarrito();
+        }
+      });
+
+      vaciarBtn.addEventListener("click", () => {
+        localStorage.removeItem("carrito");
+        carrito = [];
+        mostrarCarrito();
+      });
+
+      mostrarCarrito();
+
+    });
+  </script>
+
+</body>
+</html>

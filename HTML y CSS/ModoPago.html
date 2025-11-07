@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Light | Pago</title>
+  <link rel="stylesheet" href="ModoPago.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">Golden Light</div>
+    <nav>
+      <a href="inicio.html">Inicio</a>
+      <a href="categoria.html">Categorías</a>
+      <a href="carrito.html">Carrito</a>
+    </nav>
+  </header>
+
+  <section class="pago">
+    <h2>Finalizar Compra</h2>
+
+    <form id="formPago">
+      <label>Nombre en la tarjeta:</label>
+      <input type="text" required placeholder="Tú nombre...">
+
+      <label>Número de tarjeta:</label>
+      <input type="text" maxlength="16" required placeholder="...">
+
+      <label>Fecha de expiración:</label>
+      <input type="text" required placeholder="...">
+
+      <label>CVV:</label>
+      <input type="password" maxlength="3" required placeholder="***">
+
+      <button type="submit" class="btn-pagar">Pagar</button>
+    </form>
+  </section>
+
+  <script>
+    document.getElementById("formPago").addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      alert("✅ ¡Pago realizado con éxito!\nGracias por comprar en Golden Light ✨");
+
+      localStorage.removeItem("carrito"); // Vaciar carrito después del pago
+      window.location.href = "inicio.html"; // Regresar al inicio después de pagar
+    });
+  </script>
+
+</body>
+</html>

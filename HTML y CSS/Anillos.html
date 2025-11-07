@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Light | Anillos</title>
+  <link rel="stylesheet" href="Anillos.css">
+</head>
+<body>
+  
+  <header>
+    <div class="logo">Golden Light</div>
+    <nav>
+      <a href="inicio.html">Inicio</a>
+      <a href="categoria.html">Categorías</a>
+      <a href="carrito.html">Carrito</a>
+    </nav>
+  </header>
+
+  <section class="productos">
+    <h2>Colección de Anillos</h2>
+    <div class="grid">
+
+      <div class="item">
+        <img src="IMAGENES/AnilloDoradoBrillante1.jpg" alt="Anillo elegante">
+        <h3>Anillo Dorado Brillante</h3>
+        <p class="precio">Q250.00</p>
+        <button class="add-to-cart">Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/AnilloPiedraAzul.jpeg" alt="Anillo piedra azul">
+        <h3>Anillo con Piedra Azul</h3>
+        <p class="precio">Q300.00</p>
+        <button class="add-to-cart">Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/AnilloPlataFina.jpg" alt="Anillo plata">
+        <h3>Anillo de Plata Fina</h3>
+        <p class="precio">Q220.00</p>
+        <button class="add-to-cart">Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/AnilloDobleDorado.jpg" alt="Anillo doble">
+        <h3>Anillo Doble Dorado</h3>
+        <p class="precio">Q270.00</p>
+        <button class="add-to-cart">Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/AnilloMinimalista.jpg" alt="Anillo minimalista">
+        <h3>Anillo Minimalista</h3>
+        <p class="precio">Q180.00</p>
+        <button class="add-to-cart">Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/AnilloCorazónDorado.png" alt="Anillo corazón">
+        <h3>Anillo Corazón Dorado</h3>
+        <p class="precio">Q260.00</p>
+        <button class="add-to-cart">Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/AnilloPerlas.jpg" alt="Anillo perlas">
+        <h3>Anillo con Perlas</h3>
+        <p class="precio">Q310.00</p>
+        <button class="add-to-cart">Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/AnilloNegroLujo.jpg" alt="Anillo negro">
+        <h3>Anillo Negro de Lujo</h3>
+        <p class="precio">Q280.00</p>
+        <button class="add-to-cart">Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/AnilloGrabado.jpg" alt="Anillo grabado">
+        <h3>Anillo con Grabado</h3>
+        <p class="precio">Q230.00</p>
+        <button class="add-to-cart">Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/AnilloCompromiso.png" alt="Anillo compromiso">
+        <h3>Anillo de Compromiso</h3>
+        <p class="precio">Q450.00</p>
+        <button class="add-to-cart">Añadir al carrito</button>
+      </div>
+
+    </div>
+  </section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const botones = document.querySelectorAll(".add-to-cart");
+
+  botones.forEach(boton => {
+    boton.addEventListener("click", () => {
+      const item = boton.closest(".item");
+      const nombre = item.querySelector("h3").textContent;
+      const precio = parseFloat(item.querySelector(".precio").textContent.replace("Q", "").trim());
+      const imagen = item.querySelector("img").src;
+
+      const producto = { nombre, precio, imagen };
+
+      const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+      carrito.push(producto);
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+
+      alert(`${nombre} agregado al carrito 🛍✨`);
+    });
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Light | Pulseras</title>
+  <link rel="stylesheet" href="Pulseras.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">Golden Light</div>
+    <nav>
+      <a href="inicio.html">Inicio</a>
+      <a href="categoria.html">Categorías</a>
+      <a href="carrito.html">Carrito</a>
+    </nav>
+  </header>
+
+  <section class="productos">
+    <h2>Colección de Pulseras</h2>
+    <div class="grid">
+
+      <div class="item">
+        <img src="IMAGENES/PulseraDoradaFina.png" alt="Pulsera de oro">
+        <h3>Pulsera Dorada Fina</h3>
+        <p>Q190.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/PulseraTrenzadaLujo.jpg" alt="Pulsera trenzada">
+        <h3>Pulsera Trenzada de Lujo</h3>
+        <p>Q210.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/PulseraCueroDorado.jpg" alt="Pulsera cuero">
+        <h3>Pulsera de Cuero Dorado</h3>
+        <p>Q230.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/PulseraPerlasNaturales.jpg" alt="Pulsera perlas">
+        <h3>Pulsera de Perlas Naturales</h3>
+        <p>Q250.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/PulseraNegraDorado.png" alt="Pulsera negra">
+        <h3>Pulsera Negra con Dorado</h3>
+        <p>Q280.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/PulseraDelicadaOroRosa.jpg" alt="Pulsera delicada">
+        <h3>Pulsera Delicada de Oro Rosa</h3>
+        <p>Q260.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/PulseraModernaDoble.jpg" alt="Pulsera moderna">
+        <h3>Pulsera Moderna Doble</h3>
+        <p>Q300.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/PulseraMinimalistaAcero.png" alt="Pulsera minimalista">
+        <h3>Pulsera Minimalista de Acero</h3>
+        <p>Q220.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/PulseraEleganteCristales.jpg" alt="Pulsera elegante">
+        <h3>Pulsera Elegante con Cristales</h3>
+        <p>Q340.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/PulseraCadenasDoradas.jpg" alt="Pulsera cadenas">
+        <h3>Pulsera de Cadenas Doradas</h3>
+        <p>Q200.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+    </div>
+  </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const botones = document.querySelectorAll('.item button');
+
+  botones.forEach(boton => {
+    boton.addEventListener('click', e => {
+      const item = e.target.closest('.item');
+      const nombre = item.querySelector('h3').textContent.trim();
+      const precioTexto = item.querySelector('p').textContent.replace(/[^\d.]/g, '');
+      const precio = parseFloat(precioTexto);
+      const imagen = item.querySelector('img').src;
+
+      // Verifica que los datos existan
+      if (!nombre || !precio || !imagen) {
+        alert('Error al agregar producto.');
+        return;
+      }
+
+      const producto = { nombre, precio, imagen };
+      const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      carrito.push(producto);
+      localStorage.setItem('carrito', JSON.stringify(carrito));
+
+      alert(`✅ ${nombre} agregado al carrito.`);
+    });
+  });
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Light | Collares</title>
+  <link rel="stylesheet" href="Collares.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">Golden Light</div>
+    <nav>
+      <a href="inicio.html">Inicio</a>
+      <a href="categoria.html">Categorías</a>
+      <a href="carrito.html">Carrito</a>
+    </nav>
+  </header>
+
+  <section class="productos">
+    <h2>Colección de Collares</h2>
+    <div class="grid">
+
+      <div class="item">
+        <img src="IMAGENES/CollarDoradoBrillante.jpg" alt="Collar de oro">
+        <h3>Collar Dorado Brillante</h3>
+        <p>Q320.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/CollarPerlasFinas.jpg" alt="Collar perlas">
+        <h3>Collar de Perlas Finas</h3>
+        <p>Q450.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/CollarPlataCristal.jpg" alt="Collar plata">
+        <h3>Collar de Plata con Cristal</h3>
+        <p>Q280.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/CollarCorazónDorado.jpg" alt="Collar corazón">
+        <h3>Collar Corazón Dorado</h3>
+        <p>Q310.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/CollarElegantePiedras.jpg" alt="Collar elegante">
+        <h3>Collar Elegante con Piedras</h3>
+        <p>Q390.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/CollarMinimalistaDorado.jpeg" alt="Collar minimalista">
+        <h3>Collar Minimalista Dorado</h3>
+        <p>Q210.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/CollarDobleLujo.jpg" alt="Collar doble">
+        <h3>Collar Doble de Lujo</h3>
+        <p>Q370.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/CollarCadenaFina.jpg" alt="Collar cadena">
+        <h3>Collar de Cadena Fina</h3>
+        <p>Q250.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/CollarDijeLuna.jpg" alt="Collar luna">
+        <h3>Collar con Dije de Luna</h3>
+        <p>Q290.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+      <div class="item">
+        <img src="IMAGENES/CollarCristalBlanco.jpg" alt="Collar cristal">
+        <h3>Collar de Cristal Blanco</h3>
+        <p>Q430.00</p>
+        <button>Añadir al carrito</button>
+      </div>
+
+    </div>
+  </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const botones = document.querySelectorAll('.item button');
+
+  botones.forEach(boton => {
+    boton.addEventListener('click', e => {
+      const item = e.target.closest('.item');
+      const nombre = item.querySelector('h3').textContent.trim();
+      const precioTexto = item.querySelector('p').textContent.replace(/[^\d.]/g, '');
+      const precio = parseFloat(precioTexto);
+      const imagen = item.querySelector('img').src;
+
+      // Verifica que los datos existan
+      if (!nombre || !precio || !imagen) {
+        alert('Error al agregar producto.');
+        return;
+      }
+
+      const producto = { nombre, precio, imagen };
+      const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      carrito.push(producto);
+      localStorage.setItem('carrito', JSON.stringify(carrito));
+
+      alert(`✅ ${nombre} agregado al carrito.`);
+    });
+  });
+});
+</script>
+
+
+</body>
+</html>
